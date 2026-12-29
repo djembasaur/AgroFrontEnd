@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgroSubvencije — radni profil (DEMO)</title>
+<style>
+:root{--ink:#223d32;--muted:#68796e;--green:#246549;--deep:#123c2e;--pale:#eef6ee;--line:#dce5da;--paper:#fbfcf8;--bg:#f5f7f1;--gold:#aa7934;--radius:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}button,select,input{font:inherit}button,select,input[type=file]{cursor:pointer}button{border:1px solid var(--line);border-radius:10px;background:white;padding:9px 13px;color:var(--ink);font-weight:600}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #99bc61;outline-offset:3px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.small{font-size:13px;padding:6px 9px}button.danger{color:#8a4b39}a{color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.6vw,37px);line-height:1.18;font-weight:730;letter-spacing:-.035em}h2{font-size:22px;letter-spacing:-.02em}h3{font-size:16px}small{font-size:13px}.muted{color:var(--muted)}.kicker{text-transform:uppercase;font-size:11px;letter-spacing:.12em;font-weight:750;color:var(--muted)}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1480px)/2));position:sticky;top:0;z-index:10;gap:14px}.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:21px;font-weight:750;letter-spacing:-.03em}.logo{width:38px;height:38px;border-radius:12px;background:var(--deep);display:grid;place-items:center;color:white}.logo svg{width:27px;height:27px}.top nav{display:flex;gap:24px;font-size:14px}.top nav a{text-decoration:none;color:#66786e;font-weight:600}.top nav a:first-child{color:var(--green)}.badges{display:flex;gap:8px;align-items:center}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#e7efe5;color:#2d654c;padding:5px 11px;font-size:12px;font-weight:750;white-space:nowrap}.badge.demo{background:#fff0cb;color:#7d5717}.badge.done{background:#e0f1e3;color:#226b43}.badge.pending{background:#edf0e9;color:#68766a}.avatar{background:#e4eee2;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-weight:700}.container{max-width:1480px;margin:auto;padding:24px 24px 100px}.crumb{font-size:13px;color:var(--muted);margin-bottom:16px}.intro{display:grid;grid-template-columns:1.6fr .9fr;gap:28px;padding:28px 32px;background:linear-gradient(125deg,#174635,#285d46);color:white;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 8px 22px #203d2b15}.intro:after{position:absolute;right:-68px;top:-135px;content:"";width:330px;height:330px;border-radius:50%;border:1px solid #f0f7e120;box-shadow:0 0 0 25px #f4ffdf0a,0 0 0 70px #f4ffdf06;pointer-events:none}.intro .badge{background:#f4e7bb;color:#725223}.intro p{color:#d1e7d9;margin-top:10px;max-width:690px}.intro-title{position:relative;z-index:1}.intro .kicker{color:#b4d6be;margin-top:13px;margin-bottom:6px}.timebox{background:#ffffff10;border:1px solid #ffffff24;border-radius:15px;padding:19px;z-index:1;align-self:center}.timebox .label{font-size:12px;font-weight:700;color:#d4edda;letter-spacing:.06em;text-transform:uppercase}.timebox .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 5px}.digit{padding:7px 3px;background:#f7fbf81a;border-radius:8px;text-align:center}.digit b{font:700 29px/1.1 "Segoe UI",Arial;letter-spacing:-.04em;display:block}.digit span{font-size:10px;color:#d8e6de;text-transform:uppercase}.timebox .muted{color:#d5e8d9;font-size:12px}.timebox select{background:#1d4836;color:white;border:1px solid #ffffff40;border-radius:8px;padding:6px;margin-top:11px;font-size:12px;width:100%}.summary{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:16px;margin:20px 0}.summary-card,.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 14px #3d5b4210}.summary-card{padding:17px 19px;display:flex;align-items:center;gap:15px;min-height:94px}.ic{display:grid;place-items:center;background:#e6efe2;border-radius:11px;width:44px;height:44px;flex:none;color:var(--green)}.ic svg{width:23px;height:23px}.summary-card b{display:block;font-size:18px;line-height:1.25}.summary-card small{color:var(--muted);display:block;margin-bottom:3px}.section-nav{display:flex;gap:16px;overflow:auto;border-bottom:1px solid var(--line);margin:0 0 20px;padding:0 0 8px;white-space:nowrap}.section-nav a{text-decoration:none;color:var(--muted);font-weight:650;padding:8px 4px;border-bottom:2px solid transparent}.section-nav a.active{color:var(--green);border-color:var(--green)}.workspace{display:grid;grid-template-columns:minmax(260px,.83fr) minmax(0,1.7fr);gap:19px;align-items:start}.panel{padding:21px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head p{margin-top:3px;font-size:13px;color:var(--muted)}.tray{position:sticky;top:92px}.tray .banner{padding:12px;background:#f3f7f1;border-radius:10px;font-size:13px;margin:15px 0;color:#42614d}.formbtn{display:block;width:100%;margin-bottom:12px;padding:11px}.doc-list{display:flex;flex-direction:column;gap:9px}.doc{display:grid;grid-template-columns:35px 1fr;gap:10px;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:10px;cursor:grab}.doc.completed{background:#fcfefa}.doc.drag{opacity:.5}.doc:hover{border-color:#96b295}.doc .file{width:35px;height:43px;display:grid;place-items:center;border-radius:7px;background:#e7efe4;color:var(--green);align-self:center}.doc .file svg{width:23px;height:25px}.doc .docname{font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.doc .docmeta{font-size:11px;color:var(--muted);margin-top:3px}.doc-actions{display:flex;gap:7px;margin-top:7px;align-items:center;flex-wrap:wrap}.doc-actions button{font-size:12px;padding:5px 8px}.upload{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}.upload label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}.upload select,.modal select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink)}.upload input{max-width:100%;color:var(--muted);font-size:12px;padding:12px 0}.upload p{font-size:12px;color:var(--muted)}.progressbar{display:flex;align-items:center;gap:18px;padding:16px 18px;background:#f1f7ef;border:1px solid #dbe8d8;border-radius:13px;margin:18px 0}.progressring{width:76px;height:76px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--green) var(--arc,40%),#d9e6d7 0)}.progressring:before{content:"";position:absolute;inset:7px;background:#f1f7ef;border-radius:50%}.progressring strong{position:relative;font-size:23px;letter-spacing:-.04em}.progressfill{flex:1}.progressfill h3{font-size:18px}.progressfill p{font-size:13px;color:var(--muted);margin-top:3px}.progressline{height:7px;background:#d9e6d7;border-radius:8px;margin-top:8px;overflow:hidden}.progressline i{display:block;height:100%;width:40%;background:var(--green);border-radius:8px;transition:width .2s}.req-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.req{position:relative;display:flex;flex-direction:column;gap:8px;padding:13px;border:1px dashed #c1ccb9;background:#f3f5ef;border-radius:12px;min-height:126px;transition:background .12s,border .12s}.req.checked{background:#eef8ef;border:1px solid #a5c8aa}.req.dropfocus{outline:3px solid #a4bd74;outline-offset:2px}.req.wrong{outline:3px solid #dba48b}.req-top{display:flex;gap:9px;align-items:center}.req .number{flex:none;width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#e1e7dc;color:#748472;font-size:12px;font-weight:750}.req.checked .number{background:var(--green);color:white}.req .reqtitle{font-size:14px;font-weight:750;line-height:1.25}.req .desc{color:var(--muted);font-size:12px;line-height:1.35}.req .reqbottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:7px}.req .filelabel{font-size:11px;overflow-wrap:anywhere;color:#286243;line-height:1.3}.req .status{font-size:11px;color:#6d7a6b;font-weight:650}.req.checked .status{color:#226b43}.req .mark{font-size:15px;color:var(--green)}.conditional{margin-top:12px;padding:13px;background:#f7f8f4;border-radius:11px;border:1px solid var(--line);font-size:13px}.conditional label{display:flex;align-items:center;gap:7px;font-weight:600}.conditional input{accent-color:var(--green);width:18px;height:18px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:19px}.detailgrid p{color:var(--muted);margin-top:7px;font-size:14px}.detailgrid ul{padding-left:18px;margin:8px 0;color:var(--muted);font-size:14px}.full{grid-column:1/-1}.note{border-left:3px solid #c7954d;background:#fef8e9;padding:10px 12px;font-size:12px;color:#755c2c;border-radius:5px;margin-top:12px}.ai-btn{position:fixed;bottom:22px;right:24px;background:var(--deep);border-color:var(--deep);border-radius:999px;color:white;box-shadow:0 5px 22px #153c3040;padding:13px 17px;z-index:12;display:flex;align-items:center;gap:11px}.ai-btn .star{font-size:20px}.ai-panel{position:fixed;bottom:86px;right:24px;width:350px;max-width:calc(100vw - 36px);background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 40px #1d453345;z-index:12;display:none;padding:18px}.ai-panel.open{display:block}.ai-panel select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;margin:10px 0}.ai-panel p{font-size:13px;color:var(--muted);margin:10px 0}.ai-result{border-radius:10px;background:var(--pale);padding:10px;display:none;font-size:13px}.ai-result.open{display:block}.ai-result div{margin:6px 0}.toast{position:fixed;bottom:25px;left:24px;background:#163e30;color:#fff;border-radius:12px;padding:13px 16px;z-index:20;box-shadow:0 4px 20px #123d2a40;max-width:calc(100vw - 48px);transform:translateY(120px);transition:transform .2s}.toast.show{transform:translateY(0)}dialog{border:1px solid var(--line);border-radius:17px;padding:22px;width:440px;max-width:calc(100vw - 26px);box-shadow:0 12px 56px #172e3455;color:var(--ink)}dialog::backdrop{background:#0c2d2466}dialog p{color:var(--muted);font-size:13px;margin:8px 0 13px}dialog label{display:block;font-weight:650;margin:13px 0 4px}dialog input,dialog select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px}dialog .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.icon-svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:850px){.top nav{display:none}.intro{grid-template-columns:1fr;padding:22px}.workspace{grid-template-columns:1fr}.tray{position:relative;top:0}.summary{grid-template-columns:1fr 1fr;gap:10px}.summary-card:first-child{grid-column:1/-1}.container{padding:18px 14px 100px}.detailgrid{grid-template-columns:1fr}.panel{padding:17px}}@media(max-width:520px){.top{padding:0 12px;height:62px}.brand{font-size:18px}.brand .logo{width:32px;height:32px}.avatar{display:none}.summary-card{padding:12px;gap:8px}.summary-card .ic{width:36px;height:36px}.summary-card b{font-size:16px}.req-list{grid-template-columns:1fr}.progressbar{padding:12px;gap:12px}.progressring{width:66px;height:66px}.digit b{font-size:25px}.ai-btn{right:14px;bottom:16px}.ai-panel{right:14px;bottom:75px}.panel-head{align-items:flex-start}.badge.demo{font-size:10px}.top .badge:not(.demo){display:none}}
+
+/* Color refresh: visual styling only. */
+:root{--ink:#173b34;--muted:#52665f;--green:#087e62;--deep:#075548;--pale:#e9f7f0;--line:#d6e3df;--paper:#f8fcfb;--bg:#f0f6f2;--gold:#a05f08}
+body{background:radial-gradient(ellipse at 12% 0%,#e7f4ee 0,transparent 48%),linear-gradient(180deg,#f0f6f2,#f8f8f0 80%)}
+.top{background:#fcfffd;box-shadow:0 2px 14px #2158440a}
+.logo{background:linear-gradient(135deg,#0b956f,#075548);box-shadow:0 3px 10px #087e622e}
+.avatar{background:#daf3e7;color:#14634e}
+.intro{background:linear-gradient(118deg,#074d42 0%,#087d64 56%,#128575 100%);box-shadow:0 12px 30px #0c6a5528}
+.intro .kicker{color:#b9eee0}.intro p{color:#e1f5ee}
+.intro .badge,.badge.demo{background:#ffedbf;color:#79430a}
+.timebox{background:linear-gradient(135deg,#104b44e8,#124d46e0);border-color:#f4d78b70;box-shadow:0 6px 20px #083c3438}
+.timebox .label{color:#ffe0a1}.digit{background:#f9d8991c;border:1px solid #e9bc5b48}.digit b{color:#ffdc8d}.digit span{color:#f8e6c8}
+.timebox .muted{color:#ecf5ed}.timebox select{background:#0a5147;border-color:#d9be7c75}
+.summary-card{border-top:3px solid #19a183;background:linear-gradient(120deg,#fff,#e9f8f0);box-shadow:0 5px 16px #155d4320}
+.summary-card:nth-child(1){border-top-color:#dc9b3e;background:linear-gradient(120deg,#fffdf7,#fff1d6)}
+.summary-card:nth-child(1) .ic{background:#ffe6b2;color:#975707}
+.summary-card:nth-child(2){border-top-color:#278e9d;background:linear-gradient(120deg,#fff,#e8f7fa)}
+.summary-card:nth-child(2) .ic{background:#d5f0f5;color:#136978}
+.summary-card:nth-child(3) .ic{background:#cceede;color:#086a4f}
+.section-nav a.active{color:#087e62;border-color:#09a378}
+.panel{box-shadow:0 7px 20px #1b594a12}
+.tray{border-color:#c9dced;background:linear-gradient(155deg,#f0f7ff 0%,#fff 64%);border-top:4px solid #3687be}
+.tray h2{color:#174b77}.tray .banner{background:#e4f1fc;border:1px solid #c1dcef;color:#284e72}
+.tray .formbtn{background:linear-gradient(130deg,#246da7,#2a82be);border-color:#216fa9;box-shadow:0 4px 8px #226ba021}
+.tray .badge.pending{background:#dceeff;color:#205684}
+.doc{background:#f9fcff;border-color:#d0e0ee}.doc:hover{border-color:#4292c7;background:#edf7ff}
+.doc .file{background:#e0effb;color:#1d6b9e}
+.doc.completed{background:#f1fbf6;border-color:#c5e4d8}.doc.completed .file{background:#d2f1e3;color:#0a7959}
+.doc-actions button{color:#1a608b;border-color:#c5d9e7;background:#fff}
+.progressbar{background:linear-gradient(120deg,#e8f8f0,#d9f4eb);border-color:#b9e2d3}
+.progressring{background:conic-gradient(#0a9770 var(--arc,40%),#c7e4d8 0)}
+.progressring:before{background:#edfcf5}.progressring strong{color:#087458}
+.progressline{background:#c7e4d8}.progressline i{background:linear-gradient(90deg,#057a5b,#17b991)}
+.req{background:linear-gradient(135deg,#f4f8fd,#edf3f9);border-color:#aebfd2;color:#28465f}
+.req .number{background:#dce7f2;color:#36607f}.req .status{color:#42607d}
+.req.checked{background:linear-gradient(135deg,#effbf5,#e2f6eb);border:1px solid #93d1b3;color:#1d4d3e}
+.req.checked .number{background:linear-gradient(140deg,#159c73,#087658)}
+.req.checked .status,.req .filelabel,.req .mark{color:#086d4b}
+.req.dropfocus{outline-color:#0c9b78}.req.wrong{outline-color:#bd633e}
+.badge.done{background:#cff0dd;color:#096b46}.badge.pending{background:#e3edf8;color:#3c6184}
+.conditional{background:#fff6df;border-color:#ead39d;color:#704b11}
+.conditional .muted{color:#745b2f}.conditional input{accent-color:#b57716}
+.note{background:#fff8e6;border-color:#d3a04d;color:#75531c}
+.detailgrid .panel:nth-child(1){background:#f2fbf5}.detailgrid .panel:nth-child(2){background:#f2f8fc}.detailgrid .panel:nth-child(3){background:#eefafa}.detailgrid .panel:nth-child(4){background:#fff9ea}
+button.primary{background:linear-gradient(135deg,#09785e,#087157);border-color:#087157}
+.ai-btn{background:linear-gradient(130deg,#4f3a86,#7350a7);border-color:#533b86;box-shadow:0 6px 24px #57378d45}
+.ai-btn .badge.demo{background:#e9ddff;color:#5d3c91}
+.ai-panel{background:linear-gradient(145deg,#f8f2ff,#fff 65%);border-color:#d9c9ee;box-shadow:0 10px 40px #58308338}
+.ai-panel h3{color:#583b87}.ai-panel .badge.demo{background:#e9ddff;color:#573b85}
+.ai-panel button.primary{background:linear-gradient(130deg,#654694,#7852ab);border-color:#624491}
+.ai-result{background:#f0e9fa;color:#4f3d6f}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline-color:#128b8c}
+
+/* Professional dashboard palette, overriding previous marketing colors. */
+:root{--ink:#17324d;--muted:#536779;--green:#1764aa;--deep:#142b45;--pale:#e9f2fb;--line:#d8e2ec;--paper:#f8fbff;--bg:#f3f6fa;--gold:#a05f08}
+body{background:radial-gradient(ellipse at 12% 0%,#e6eef9 0,transparent 50%),linear-gradient(180deg,#f3f6fa,#f7f9fc 80%)}
+.top{background:#fff;box-shadow:0 2px 14px #17324d0e}
+.logo{background:linear-gradient(135deg,#2d74b9,#142b45);box-shadow:0 3px 10px #174d8c2e}
+.avatar{background:#e3edf9;color:#275683}
+.intro{background:linear-gradient(118deg,#142b45 0%,#203f65 58%,#2a5b8d 100%);box-shadow:0 12px 30px #142b4528}
+.intro .kicker{color:#d0e5ff}.intro p{color:#e7f0fd}
+.timebox{background:linear-gradient(135deg,#152c48e8,#224469e0);border-color:#f5cd8380;box-shadow:0 6px 20px #142b4538}
+.timebox .label{color:#ffe0a1}.timebox .muted{color:#e5effc}
+.digit{background:#ffdeaa16;border-color:#e9bc5b48}.timebox select{background:#254a73;border-color:#b3c9df80}
+.notification-preferences>div:first-of-type{background:#ffffff12!important;border-color:#aec9e6a0!important}
+.notification-preferences>div:first-of-type .badge{background:#e2efff!important;color:#1d5487!important}
+.summary-card{border-top:3px solid #2681c8;background:linear-gradient(120deg,#fff,#eef6ff);box-shadow:0 5px 16px #17456815}
+.summary-card:nth-child(1){border-top-color:#dc9b3e;background:linear-gradient(120deg,#fffdf7,#fff1d6)}
+.summary-card:nth-child(2){border-top-color:#3586ae;background:linear-gradient(120deg,#fff,#e8f5fa)}
+.summary-card:nth-child(2) .ic{background:#d5edf5;color:#205d83}
+.summary-card:nth-child(3){border-top-color:#338669;background:linear-gradient(120deg,#fff,#eef8f3)}
+.summary-card:nth-child(3) .ic{background:#d4eee2;color:#086a4f}
+.ic{background:#e4eef9;color:#205b97}
+.section-nav a.active{color:#1765ad;border-color:#2779c1}
+.panel{box-shadow:0 7px 20px #182f4d0d}
+button.primary{background:linear-gradient(135deg,#2266b5,#1a5799);border-color:#1a5799}
+.progressring{background:conic-gradient(#0a9770 var(--arc,40%),#c7e4d8 0)}
+.progressline i{background:linear-gradient(90deg,#057a5b,#17b991)}
+.req.checked .number{background:linear-gradient(140deg,#159c73,#087658)}
+.req.checked .status,.req .mark,.req .filelabel{color:#086d4b}
+.detailgrid .panel:nth-child(1){background:#f3f7fc}.detailgrid .panel:nth-child(2){background:#f3f8fc}.detailgrid .panel:nth-child(3){background:#eef6fb}.detailgrid .panel:nth-child(4){background:#fff9ea}
+.toast{background:#142b45;color:#fff;box-shadow:0 4px 20px #142b4540}
+dialog::backdrop{background:#162e4a66}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline-color:#297bc2}
+
+/* Neutral preparation summary; color is reserved for completion. */
+.progressbar{background:linear-gradient(120deg,#f7fafe,#e8eff8);border-color:#ccd9e9}
+.progressring{background:conic-gradient(#236eb6 var(--arc,40%),#d6e1ee 0)}
+.progressring:before{background:#f7fafe}
+.progressring strong{color:#204d7d}
+.progressline{background:#d6e1ee}
+.progressline i{background:linear-gradient(90deg,#215e9e,#3a83cc)}
+.progressbar:has(#bar[style*="100%"]) .progressring{background:#0a9770}
+.progressbar:has(#bar[style*="100%"]) .progressring strong{color:#087458}
+.progressbar:has(#bar[style*="100%"]) .progressline i{background:linear-gradient(90deg,#057a5b,#17b991)}
+
+.advisor-card{display:flex;align-items:center;gap:16px;padding:17px 20px;margin:0 0 20px;border:1px solid #c7d8ea;background:linear-gradient(110deg,#fff,#edf5ff);box-shadow:0 4px 16px #1b496512;border-radius:14px}
+.advisor-card .ic{width:48px;height:48px;background:#dceafb;color:#245d96}
+.advisor-card .advisor-copy{flex:1;min-width:0}
+.advisor-card .kicker{font-size:10px;color:#2c669c;margin-bottom:3px}
+.advisor-card h3{font-size:17px;color:#17324d}
+.advisor-card p{font-size:13px;color:#536779;margin-top:3px}
+.advisor-card .primary{white-space:nowrap}
+#advisorDialog textarea{font:inherit;resize:vertical;min-height:90px;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fff}
+#advisorDialog textarea:focus-visible{outline:3px solid #297bc2;outline-offset:3px}
+#advisorDialog .advisor-topic{padding:10px;border:1px solid #d8e4f1;border-radius:9px;background:#f0f6fc;color:#204c78;font-weight:650}
+@media(max-width:520px){.advisor-card{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:15px}.advisor-card .ic{width:38px;height:38px}.advisor-card .primary{grid-column:1/-1;width:100%}}
+
+.premium-ai-card{display:flex;align-items:center;gap:16px;padding:17px 20px;margin:0 0 14px;border:1px solid #d8c9ec;background:linear-gradient(110deg,#fff,#f4edff);box-shadow:0 4px 16px #56388c10;border-radius:14px}
+.premium-ai-card .ic{width:48px;height:48px;background:#eaddfa;color:#68439d;font-size:24px}
+.premium-ai-card .ai-copy{flex:1;min-width:0}
+.premium-ai-card .kicker{font-size:10px;color:#664492;margin-bottom:3px;display:flex;align-items:center;gap:7px}
+.premium-ai-card h3{font-size:17px;color:#47336e}
+.premium-ai-card p{font-size:13px;color:#655976;margin-top:3px}
+.premium-ai-card .ai-btn{position:static;white-space:nowrap;border-radius:9px;background:linear-gradient(130deg,#654694,#7852ab);padding:10px 15px;border-color:#624491;box-shadow:none}
+.premium-ai-card .badge{background:#e9ddff;color:#51337f;font-size:10px;padding:3px 8px}
+.ai-panel{position:static;width:100%;max-width:100%;margin:0 0 20px;box-shadow:0 5px 18px #58308313}
+@media(max-width:520px){.premium-ai-card{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:15px}.premium-ai-card .ic{width:38px;height:38px}.premium-ai-card .ai-btn{grid-column:1/-1;justify-content:center;width:100%}}
+
+/* Official homepage mark and wordmark: original SVG geometry and colors. */
+.top .brand{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#183748;text-decoration:none;font-family:Inter,Arial,sans-serif;font-weight:400;font-size:25px;letter-spacing:-1.4px;line-height:1.15}
+.top .brand>svg{width:44px;height:auto;flex:none}
+.top .brand span{color:#277E56}
+.top .brand small{display:block;color:#50685f;font-size:10.8px;font-weight:400;letter-spacing:.15px;margin-top:4px}
+@media(max-width:520px){.top .brand{font-size:20px;gap:6px}.top .brand>svg{width:38px}.top .brand small{font-size:9px}}
+@media(max-width:360px){.top .brand{font-size:17px}.top .brand>svg{width:31px}.top .brand small{font-size:8px}.top{gap:4px}}
+
+.similar-list{display:grid;gap:9px;margin-top:13px}
+.similar-list details{border:1px solid #d4e1ef;background:#f8fbff;border-radius:10px;padding:11px 13px}
+.similar-list summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:650;color:#204c78}
+.similar-list summary::-webkit-details-marker{display:none}
+.similar-list summary:after{content:"+";font-size:20px;color:#2269ad;flex:none}
+.similar-list details[open] summary:after{content:"−"}
+.similar-list summary:focus-visible{outline:3px solid #297bc2;outline-offset:4px}
+.similar-list .statuslabel{margin-left:auto;white-space:nowrap}
+.similar-list p{margin-top:8px;color:#536779}
+.section-nav{flex-wrap:wrap;white-space:normal;overflow:visible;gap:8px 16px}
+@media(max-width:520px){.section-nav{gap:3px 12px}.section-nav a{font-size:13px}.similar-list summary{flex-wrap:wrap;justify-content:flex-start}.similar-list .statuslabel{margin-left:0}}
+
+.section-nav .premium-link{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;color:#65458d}
+.section-nav .premium-link:focus-visible{outline:3px solid #6b4d9a}
+.premium-link .badge,.locked-card .badge{background:#e9ddff;color:#51337f;font-size:10px;padding:3px 8px}
+.locked-card{background:linear-gradient(110deg,#fff,#f6f1fd);border-color:#d8c9ec;display:flex;align-items:center;gap:16px}
+.locked-card .ic{background:#eaddfa;color:#68439d;width:48px;height:48px}
+.locked-copy{flex:1;min-width:0}.locked-copy .kicker{color:#664492;margin-bottom:4px}
+.locked-card .primary{background:linear-gradient(130deg,#654694,#7852ab);border-color:#624491;white-space:nowrap}
+.locked-card .locked-note{font-size:12px;color:#655976;display:block;margin-top:8px}
+@media(max-width:600px){.locked-card{display:grid;grid-template-columns:40px 1fr;gap:12px}.locked-card .ic{width:40px;height:40px}.locked-card .primary{grid-column:1/-1;width:100%}.locked-card h2{font-size:19px}}
+.premium-link .premium-entitlement{display:inline-flex;align-items:center;gap:4px;border:1px solid #d9c6ef;border-radius:999px;background:#f0e7fc;color:#53337d;padding:3px 8px;font-size:10px;font-weight:750;white-space:nowrap}.premium-link .premium-entitlement svg{flex:none}
+.support-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.support-row .premium-ai-card,.support-row .advisor-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:9px 12px;margin:0;padding:15px 16px}
+.support-row .premium-ai-card .ic,.support-row .advisor-card .ic{width:42px;height:42px}
+.support-row .premium-ai-card h3,.support-row .advisor-card h3{line-height:1.3;font-size:16px}
+.support-row .premium-ai-card p,.support-row .advisor-card p{line-height:1.4;font-size:12px;margin-top:4px}
+.support-row .premium-ai-card .ai-btn,.support-row .advisor-card .primary{grid-column:2;justify-self:start;align-self:end;padding:8px 13px;font-size:13px;margin-top:2px;width:auto}
+@media(max-width:760px){.support-row{grid-template-columns:1fr;gap:10px}.support-row .premium-ai-card,.support-row .advisor-card{padding:14px}}
+@media(max-width:520px){.support-row .premium-ai-card .ai-btn,.support-row .advisor-card .primary{grid-column:1/-1;width:100%;justify-content:center}}
+.badge.premium-entitlement{display:inline-flex;align-items:center;gap:4px;border:1px solid #d9c6ef;border-radius:999px;background:#f0e7fc;color:#53337d;padding:3px 8px;font-size:10px;font-weight:750;white-space:nowrap}.badge.premium-entitlement svg{flex:none}.doc-actions button[data-download]{background:#fff;color:#235d96;border-color:#afc9e2}.doc-actions button[data-download]:hover{background:#e5effa}
+.top nav a.nav-feature{color:#2167a6;font-weight:700}
+.mobile-shortcuts{display:none}
+.scanner-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.source-card{background:#f2f7fd;border:1px solid #d2e0ef;border-radius:11px;padding:13px}
+.source-card h3{font-size:14px;color:#204c78}.source-card p{font-size:12px;line-height:1.4;margin:5px 0 9px}
+.source-card .badge{background:#e2eefb;color:#245b88}
+.scanner-actions{display:flex;align-items:center;gap:12px;margin-top:13px;flex-wrap:wrap}
+.scanner-actions p{margin:0;font-size:12px}
+.package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.package{border:1px solid #d3e0eb;background:#f8fbff;border-radius:12px;padding:14px}
+.package.premium{background:#faf7ff;border-color:#ddceee}
+.package h3{display:flex;align-items:center;gap:8px;font-size:17px}
+.package .standard-badge{background:#e2efff;color:#1d5487}
+.package ul{list-style:none;margin:10px 0 0;padding:0}
+.package li{padding:5px 0;border-bottom:1px solid #e1e7ef;display:flex;gap:7px;font-size:13px;color:#304c68}
+.package li:before{content:"\2713";color:#158258;font-weight:700}
+.package li:last-child{border-bottom:0}
+.package .planned:before{content:"\2022";color:#765299}
+.package .planned small{color:#765299}
+#agroskener,#paketi,#slicne,#ostale{scroll-margin-top:95px}
+@media(max-width:850px){.mobile-shortcuts{display:flex;gap:8px;margin:0 0 15px;flex-wrap:wrap}.mobile-shortcuts a{background:#e8f1fb;border:1px solid #ccdaea;border-radius:8px;padding:7px 11px;color:#215d96;text-decoration:none;font-weight:650;font-size:13px}}
+@media(max-width:600px){.scanner-overview,.package-grid{grid-template-columns:1fr}}
+.top nav a:first-child{color:#66786e}.top nav a[aria-current="page"],.mobile-shortcuts a[aria-current="page"]{color:#1765ad;font-weight:750;text-decoration:underline;text-underline-offset:5px}.standard-badge,.notification-preferences>div:first-of-type .standard-badge,.dashboard-widgets .notify .standard-line .standard-badge{background:#e7edf5!important;color:#34465b!important;border:1px solid #c6d2e0;border-radius:999px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;font-size:10px;font-weight:750;white-space:nowrap}</style></head>
+<body>
+<header class="top"><a href="#" class=brand><svg width="48" viewBox="12 6 96 108"><g id="m2"><path d="M60 8 106 35v52L60 112 14 87V35Z" fill="#E3F1E8"/>
+    <path d="M60 8 106 35 60 62 14 35Z" fill="#277E56"/>
+    <path d="M14 35v52l46 25V62Z" fill="#153F36"/>
+    <path d="m60 62 46-27v52l-46 25Z" fill="#80C98E"/>
+    <path d="M35 45 60 31 85 45M60 62v31m-30-20 30 17 30-17" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="30" r="5" fill="#fff"/>
+  </g></svg><div>Agro<span>Subvencije</span><small>Pametna podr&scaron;ka poljoprivredi.</small></div></a><nav><a class="nav-feature" href="AgroSubvencije%20-%20moj%20profil%20demo.html">Moj profil</a><a href="#dok" aria-current="page">Moje prijave</a><a class="nav-feature" href="AgroSubvencije%20-%20agroskener%20demo.html">AgroSkener</a><a href="#info">Informacije</a><a href="#izvori">Izmene i izvori</a><a class="nav-feature" href="AgroSubvencije%20-%20paketi%20demo.html">Paketi</a></nav><div class="badges"><span class="badge demo">DEMO · privatni prikaz</span><span class="avatar" aria-label="Demo nalog">A</span></div></header>
+<main class="container"><div class="crumb">Moje prijave &nbsp; / &nbsp; Radni profil &nbsp; / &nbsp; Demonstracija</div>
+<nav class="mobile-shortcuts" aria-label="Brze veze"><a href="AgroSubvencije%20-%20moj%20profil%20demo.html">Moj profil</a><a href="#dok" aria-current="page">Moje prijave</a><a href="AgroSubvencije%20-%20agroskener%20demo.html">AgroSkener</a><a href="AgroSubvencije%20-%20paketi%20demo.html">Paketi</a></nav><section class="intro"><div class="intro-title"><span class="badge"><span>●</span> DEMO POZIV</span><div class="kicker">Nacionalni podsticaji · primer profila</div><h1>Premija osiguranja<br>u poljoprivredi</h1><p>Radni prostor za pripremu prijave. Pratiš rok, rešavaš stavke dokumentacije i na jednom mestu vidiš šta je još potrebno.</p></div><div class="timebox"><div class="label" id="clockLabel">Do isteka demo roka</div><div class="count"><div class="digit"><b id="d">00</b><span>Dana</span></div><div class="digit"><b id="h">00</b><span>Sati</span></div><div class="digit"><b id="m">00</b><span>Minuta</span></div><div class="digit"><b id="s">00</b><span>Sekundi</span></div></div><div class="muted" id="deadlineText"></div><fieldset class="notification-preferences" style="padding:8px 0 0;border:0;margin:12px 0 6px;color:#eef9f3"><legend style="font-weight:650;font-size:13px;padding:0 3px">Obave&scaron;tavaj me o ovom roku</legend>
+<div style="padding:8px 10px;margin:5px 0 8px;border:1px solid #a0d7c68c;background:#c1f0d912;border-radius:9px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px"><label><input type="checkbox" id="notifyEmail" style="accent-color:#7be1ad"> E-mail</label><span class="badge standard-badge">Uklju&ccaron;eno u Standard</span></div>
+<div class="premium-reminders" style="padding:8px 10px;border:1px solid #bd9fe082;border-radius:9px;color:#f0eaff;background:linear-gradient(135deg,#533e8370,#4b39736b)"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650;font-size:12px;margin-bottom:5px"><span>Podsetnici na rokove</span><span class="badge premium-entitlement"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#9b671d" d="m8 1 2.14 4.34 4.79.7-3.47 3.37.82 4.77L8 11.93l-4.28 2.25.82-4.77L1.07 6.04l4.79-.7Z"/></svg> PREMIUM</span></div><div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px"><label><input type="checkbox" id="notifyViber" style="accent-color:#7864ba"> Viber</label><label><input type="checkbox" id="notifyWhatsApp" style="accent-color:#65c47a"> WhatsApp</label><label><input type="checkbox" id="notifySMS" style="accent-color:#9fc78c"> SMS</label></div></div>
+<small style="color:#dceee4;font-size:11px;display:block;margin-top:5px">Premium kanali su uklju&ccaron;eni u paket. Demo odabir, bez slanja poruka.</small></fieldset><select id="mode" aria-label="Test roka"><option value="open">Prikaži primer aktivnog poziva</option><option value="expired">Prikaži primer isteklog roka</option></select></div></section>
+<div class="summary"><div class="summary-card"><div class="ic"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 10h16"/></svg></div><div><small>Rok za prijavu · demo</small><b id="shortDeadline"></b></div></div><div class="summary-card"><div class="ic"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10m-3-8h4a2 2 0 0 1 0 4h-2a2 2 0 0 0 0 4h4"/></svg></div><div><small>Iznos podsticaja</small><b>Prema pozivu</b></div></div><div class="summary-card"><div class="ic"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8m-8 4h5m-5 4h6"/></svg></div><div><small>Status pripreme</small><b id="summaryProgress">4 od 10 dokumenata</b></div></div></div>
+<div class="support-row"><section class="premium-ai-card" aria-label="Premium AI provera"><div class="ic" aria-hidden="true">&#10024;</div><div class="ai-copy"><div class="kicker"><span class="badge premium-entitlement"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#9b671d" d="m8 1 2.14 4.34 4.79.7-3.47 3.37.82 4.77L8 11.93l-4.28 2.25.82-4.77L1.07 6.04l4.79-.7Z"/></svg> PREMIUM</span> Digitalni asistent</div><h3>AI provera dokumenata</h3><p>AI asistent zasnovan na bazi znanja koja objedinjuje zakone, pravilnike, javne pozive i zvani&ccaron;nu dokumentaciju Republike Srbije i IPARD programa.</p><p><small>DEMO: Planirana funkcionalnost; ova provera je simulacija, nije pravna ili slu&zcaron;bena potvrda.</small></p></div><button class="ai-btn" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">Pokreni AI proveru</button></section><section class="advisor-card" aria-label="Profesionalni konsultant"><div class="ic"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3M8 21h8"/></svg></div><div class="advisor-copy"><div class="kicker">Ljudska strucna podrska</div><h3>Potreban vam je profesionalni konsultant za ovu subvenciju?</h3><p>Razgovarajte sa poljoprivrednim konsultantom o uslovima, dokumentaciji i pripremi prijave.</p></div><button class="primary" id="advisorOpen">Kontaktirajte nas</button></section></div><aside class="ai-panel" id="aiPanel" aria-label="AI provera dokumenata"><div class="panel-head"><div><h3>AI provera · PREMIUM</h3><span class="badge demo">SIMULACIJA</span></div><button id="aiClose" class="small" aria-label="Zatvori AI">×</button></div><p>Izaberi povezan dokument za ilustraciju buduće provere. Ovo nije stvarna AI analiza.</p><select id="aiDoc" aria-label="Povezani dokument"></select><button id="aiCheck" class="primary" style="width:100%">Prikaži demo proveru</button><div class="ai-result" id="aiResult"><div>✓ Dokument je dodat u prijavu.</div><div>! Potrebno proveriti obavezna polja i datume.</div><div>○ Potrebna potvrda prema zvaničnom izvoru.</div><small>Izvor: još nije povezan u ovoj simulaciji. Nijedan podatak nije poslat AI servisu.</small></div></aside><nav class="section-nav"><a class="active" href="#dok">Dokumentacija</a><a href="#info">Ko može i uslovi</a><a href="#rok">Iznos i rok</a><a href="#izvori">Izmene i izvori</a><a href="#slicne">Prethodne i sli&ccaron;ne subvencije</a><a class="premium-link" href="#ostale" aria-label="Subvencije koje vam mogu odgovarati, zaklju&ccaron;ano, Premium"><svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>Subvencije koje vam mogu odgovarati <span class="badge premium-entitlement"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#9b671d" d="m8 1 2.14 4.34 4.79.7-3.47 3.37.82 4.77L8 11.93l-4.28 2.25.82-4.77L1.07 6.04l4.79-.7Z"/></svg> PREMIUM</span></a></nav>
+<section class="workspace" id="dok"><aside class="panel tray"><div class="panel-head"><div><h2>Moji dokumenti</h2><p>Gotovi dokumenti za ovu prijavu</p></div><span class="badge pending" id="trayCount"></span></div><div class="banner">Prevuci dokument na odgovarajući zahtev desno ili klikni <b>Poveži</b>. Prikazuju se samo lokalni, demonstracioni zapisi.</div><button class="primary formbtn" id="fillForm">+ Popuni demo obrazac</button><div id="documents" class="doc-list" aria-live="polite"></div>
+<div class="upload"><h3>Dodaj lokalni fajl</h3><label for="uploadType">Izaberi namenu dokumenta</label><select id="uploadType"></select><input id="uploadFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt" aria-label="Dodaj lokalni fajl"><p>Čuva se samo naziv fajla u ovom pregledaču. Njegov sadržaj se ne učitava niti se šalje.</p></div></aside>
+<div class="panel"><div class="panel-head"><div><h2>Potrebna dokumentacija</h2><p>Ilustrativni zahtevi · nisu službena lista</p></div><button class="small" id="reset">Reset demo</button></div><div class="progressbar"><div class="progressring" id="ring"><strong id="percent">40%</strong></div><div class="progressfill"><h3 id="progressTitle">4 od 10 stavki spremno</h3><p id="progressCaption">Još 6 stavki za pripremu. Povezan dokument nije pravno verifikovan.</p><div class="progressline"><i id="bar"></i></div></div></div><div class="req-list" id="requirements" aria-live="polite"></div><div class="conditional"><label><input id="conditional" type="checkbox"> Primer dodatnog uslova: prijava preko punomoćnika</label><span class="muted">Kada je uslov primenljiv, obavezna stavka „Punomoćje“ ulazi u ukupni broj.</span></div><div class="note"><b>Važno:</b> Zeleni znak označava da je dokument povezan sa stavkom, ne da je ispravan, odobren niti da je prijava poslata.</div></div></section>
+<div class="detailgrid" id="info"><section class="panel"><div class="kicker">Informacije o pozivu</div><h2>Ko može da konkuriše</h2><p>Ovde se prikazuje precizan opis kategorija prihvatljivih korisnika prema važećem javnom pozivu. U demonstraciji nema zvaničnog utvrđivanja prava na podsticaj.</p></section><section class="panel"><div class="kicker">Kriterijumi i provere</div><h2>Uslovi</h2><p>U pravoj aplikaciji ovde se izdvajaju uslovi, izuzeci i dodatni kriterijumi sa uporištem u pravilniku i izmenama. Primer obaveznih i uslovnih dokumenata nalazi se iznad.</p></section><section class="panel" id="rok"><div class="kicker">Finansije</div><h2>Iznos</h2><p>Procenat, minimum, maksimum i prihvatljivi troškovi biće prikazani samo kada su potvrđeni u zvaničnoj dokumentaciji. Ovde namerno nisu izmišljeni iznosi.</p></section><section class="panel"><div class="kicker">Vreme</div><h2>Rok</h2><p>Demo rok: <strong id="detailsDeadline"></strong>. U pravom profilu rok se računa prema poslednjoj potvrđenoj izmeni, u lokalnom vremenu Srbije.</p></section><section class="panel full" id="izvori"><div class="kicker">Poreklo informacija</div><h2>Izmene i izvori</h2><p>Na ovom mestu prikazujemo originalni poziv, datum objave, naknadne izmene, poslednji važeći rok i povezane dokumente sa izvorom. Ovaj prototip ne tvrdi da je poziv otvoren, niti navodi izmišljenu službenu dokumentaciju.</p></section><section class="panel full" id="slicne"><div class="kicker">Istorija i povezani pozivi</div><h2>Prethodne i sli&ccaron;ne subvencije</h2><p>Ilustrativni zapisi za prikaz veza izme&dstrok;u poziva; ovo nisu stvarni zvani&ccaron;ni pozivi niti potvrda da su dostupni.</p><div class="similar-list"><details><summary><span>Premija osiguranja &ndash; prethodni ciklus</span><span class="badge pending statuslabel">2025 &middot; demo zavr&scaron;en</span></summary><p>Primer arhive prethodnog ciklusa. U pravoj aplikaciji prikazuju se originalni dokumenti, prethodni uslovi, datumi i njihove izmene.</p></details><details><summary><span>Premija osiguranja &ndash; raniji ciklus</span><span class="badge pending statuslabel">2024 &middot; demo zavr&scaron;en</span></summary><p>Primer pore&dstrok;enja izmena i kriterijuma kroz vreme; nije zvani&ccaron;ni istorijski zapis.</p></details><details><summary><span>Upravljanje rizicima u poljoprivredi</span><span class="badge demo statuslabel">Sli&ccaron;na oblast &middot; primer</span></summary><p>Primer tematski povezane kategorije. Pravi profil prikaziva&cacute;e samo pozive sa proverenim izvorom i statusom.</p></details></div></section><section class="panel full locked-card" id="ostale"><div class="ic"><svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg></div><div class="locked-copy"><div class="kicker"><span class="badge premium-entitlement"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#9b671d" d="m8 1 2.14 4.34 4.79.7-3.47 3.37.82 4.77L8 11.93l-4.28 2.25.82-4.77L1.07 6.04l4.79-.7Z"/></svg> PREMIUM</span> &middot; Zaklju&ccaron;ano</div><h2>Subvencije koje vam mogu odgovarati</h2><p>Na osnovu profila gazdinstva i va&zcaron;e&cacute;ih uslova, prona&dstrok;ite potencijalno relevantne podsticaje.</p><span class="locked-note">Preporuke ne garantuju ispunjenost zakonskih uslova. U Standard paketu ova funkcija je zaklju&ccaron;ana. Uklju&ccaron;eno u Premium paket; ovde je samo demonstracija.</span></div><button class="primary" id="upgradeDemo">Pre&dstrok;ite sa Standard na Premium</button></section>
+<section class="panel full" id="agroskener"><div class="kicker">Pra&cacute;enje izvora</div><h2>AgroSkener</h2><p>Pregled procesa i izvora preme&scaron;ten je na zasebnu demonstracionu stranicu.</p><a style="display:inline-block;background:#246ab1;color:#fff;padding:8px 13px;border-radius:9px;text-decoration:none;font-weight:650" href="AgroSubvencije%20-%20agroskener%20demo.html">Otvori AgroSkener</a></section>
+<section class="panel full" id="paketi"><div class="kicker">Pretplatni paketi</div><h2>Standard i Premium</h2><p>Oba paketa su pla&cacute;ena; besplatna je samo demonstracija. Pogledajte detaljno pore&dstrok;enje funkcija na zasebnoj stranici.</p><a class="btn" style="display:inline-block;padding:8px 13px;border-radius:9px;background:#246ab1;color:#fff;font-weight:650;text-decoration:none" href="AgroSubvencije%20-%20paketi%20demo.html">Uporedi pakete</a></section></div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<dialog id="formDialog"><form id="demoForm"><div class="panel-head"><h2>Demo obrazac</h2><span class="badge demo">NEZVANIČNO</span></div><p>Popuni samo izmišljene podatke. Sačuvani demo obrazac postaje dokument u tvojoj listi.</p><label for="formCode">Demo šifra gazdinstva</label><input id="formCode" value="DEMO-1234" required maxlength="40"><label for="formPeriod">Period prijave</label><input id="formPeriod" value="2027. godina" required maxlength="40"><p class="note">Ovo nije službeni obrazac. Ni sadržaj polja ni fajl ne šalju se van ovog pregledača.</p><div class="modal-actions"><button type="button" id="closeForm">Otkaži</button><button class="primary" type="submit">Sačuvaj demo dokument</button></div></form></dialog>
+<dialog id="advisorDialog"><form id="advisorForm"><div class="panel-head"><h2>Kontaktirajte nas</h2><span class="badge demo">DEMO</span></div><p>Zahtev za razgovor sa ljudskim profesionalnim konsultantom, nezavisno od Premium AI provere.</p><label>Izabrana subvencija</label><div class="advisor-topic">Premija osiguranja u poljoprivredi</div><label for="advisorHelp">Vrsta potrebne pomoci</label><select id="advisorHelp" required><option value="">Izaberite temu</option><option>Uslovi i kriterijumi</option><option>Potrebna dokumentacija</option><option>Popunjavanje obrazaca</option><option>Drugo</option></select><label for="advisorMessage">Kratka poruka (opciono)</label><textarea id="advisorMessage" maxlength="500" placeholder="Unesite samo izmisljen primer pitanja."></textarea><p class="note">Demo: ne unosite licne podatke. Nema slanja poruke, poziva, naplate ni stvarnog zakazivanja.</p><div class="modal-actions"><button type="button" id="advisorClose">Otkazi</button><button class="primary" type="submit">Prikazi demo zahtev</button></div></form></dialog><script>
+const reqs=[
+{id:1,title:'Prijavni obrazac',desc:'Demonstracioni obrazac prijave'},
+{id:2,title:'Potvrda o registraciji',desc:'Primer dokumenta o registraciji'},
+{id:3,title:'Izvod iz registra gazdinstva',desc:'Primer izvoda iz evidencije'},
+{id:4,title:'Dokaz o osiguranju',desc:'Primer police ili potvrde'},
+{id:5,title:'Dokaz o uplati premije',desc:'Primer potvrde o plaćanju'},
+{id:6,title:'Izjava o nameni podsticaja',desc:'Demo obrazac možeš popuniti na sajtu'},
+{id:7,title:'Dokaz o namenskom računu',desc:'Primer bankarske potvrde'},
+{id:8,title:'Dokaz o prihvatljivim troškovima',desc:'Primer pratećeg dokaza ili računa'},
+{id:9,title:'Prateća izjava korisnika',desc:'Ilustrativni prateći dokument'},
+{id:10,title:'Dopunska dokumentacija',desc:'Primer obaveznog priloga'},
+{id:11,title:'Punomoćje (uslovno)',desc:'Samo kada se prijava podnosi preko punomoćnika'}];
+const initialDocs=[{id:'a',req:1,name:'DEMO-prijava.pdf'},{id:'b',req:2,name:'DEMO-registracija.pdf'},{id:'c',req:3,name:'DEMO-izvod.pdf'},{id:'d',req:4,name:'DEMO-osiguranje.pdf'},{id:'e',req:5,name:'DEMO-uplata.pdf'},{id:'f',req:7,name:'DEMO-racun.pdf'},{id:'g',req:8,name:'DEMO-troskovi.pdf'}];
+const init=()=>({docs:initialDocs.map(x=>({...x})),attached:{1:'a',2:'b',3:'c',4:'d'},conditional:false,notifications:{email:false,viber:false,whatsapp:false,sms:false}});
+const storageKey='agrosubvencije-demo-profile-v1';
+let state;try{state=JSON.parse(localStorage.getItem(storageKey))||init()}catch(e){state=init()}
+if(!state.docs||!state.attached)state=init();
+const byId=x=>document.getElementById(x);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const activeReqs=()=>reqs.filter(r=>r.id!==11||state.conditional);
+function summary(st){let active=reqs.filter(r=>r.id!==11||st.conditional);let count=active.filter(r=>st.docs.some(d=>d.id===st.attached[r.id]&&d.req===r.id)).length;return {count,total:active.length,pct:Math.round(count/active.length*100)}}
+function setAttached(st,di,ri){let doc=st.docs.find(d=>d.id===di);let id=Number(ri);if(!doc||doc.req!==id||!reqs.some(r=>r.id===id)||id===11&&!st.conditional)return false;st.attached[id]=di;return true}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){}}
+let toastTimer;function toast(msg){let t=byId('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2700)}
+const fileIcon='<svg class="icon-svg" viewBox="0 0 24 28"><path d="M5 2h9l5 5v19H5zM14 2v6h5M8 13h8m-8 4h8m-8 4h5"/></svg>';
+
+const localFiles=new Map();
+function samplePDF(doc){
+ const clean=s=>String(s).replace(/[^\x20-\x7E]/g,'?').replace(/[()\\]/g,'\\$&');
+ const title=reqs.find(r=>r.id===doc.req)?.title||'Demo dokument';
+ const lines=['AGROSUBVENCIJE - DEMO DOKUMENT', 'Dokument: '+title, 'Fajl: '+doc.name, 'Ovo je demonstracioni primer, nije sluzbeni obrazac.', 'Nije validiran, nije namenjen podnosenju prijave.'];
+ const stream='BT /F1 18 Tf 55 760 Td ('+clean(lines[0])+') Tj /F1 12 Tf '+lines.slice(1).map(l=>'0 -26 Td ('+clean(l)+') Tj').join(' ')+' ET\n';
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'];
+ let pdf='%PDF-1.4\n', offsets=[0];objs.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const start=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
+ return new Blob([pdf],{type:'application/pdf'});
+}
+function downloadDocument(doc){
+ let blob=doc.id.startsWith('local-')?localFiles.get(doc.id):samplePDF(doc);
+ if(!blob){toast('Original nije vise dostupan u ovoj sesiji. Dodajte ga ponovo.');return false;}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=doc.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Preuzimanje dokumenta je pokrenuto.');return true;
+}
+function render(){
+ const ar=activeReqs(),su=summary(state);byId('percent').textContent=su.pct+'%';byId('ring').style.setProperty('--arc',su.pct+'%');byId('bar').style.width=su.pct+'%';byId('progressTitle').textContent=su.count+' od '+su.total+' stavki spremno';byId('summaryProgress').textContent=su.count+' od '+su.total+' dokumenata';byId('progressCaption').textContent=su.count===su.total?'Sve stavke su povezane. Pravna provera i slanje nisu izvršeni.':'Još '+(su.total-su.count)+' stavki za pripremu. Povezan dokument nije pravno verifikovan.';byId('conditional').checked=state.conditional;state.notifications=state.notifications||{};[['notifyEmail','email'],['notifyViber','viber'],['notifyWhatsApp','whatsapp'],['notifySMS','sms']].forEach(([id,key])=>byId(id).checked=!!state.notifications[key]);
+ byId('requirements').innerHTML=ar.map(r=>{let d=state.docs.find(d=>d.id===state.attached[r.id]&&d.req===r.id);return '<article class="req '+(d?'checked':'')+'" data-req="'+r.id+'"><div class="req-top"><span class="number">'+(d?'✓':String(r.id).padStart(2,'0'))+'</span><span class="reqtitle">'+safe(r.title)+'</span></div><div class="desc">'+safe(r.desc)+'</div><div class="reqbottom">'+(d?'<span class="filelabel">✓ '+safe(d.name)+'</span><button class="small danger" data-remove="'+r.id+'" aria-label="Ukloni dokument">Ukloni</button>':'<span class="status">⬇ Prevuci dokument ovde</span>')+'</div></article>'}).join('');
+ byId('trayCount').textContent=state.docs.length+' dok.';
+ byId('documents').innerHTML=state.docs.map(doc=>{let r=reqs.find(x=>x.id===doc.req),joined=state.attached[doc.req]===doc.id&&(doc.req!==11||state.conditional);return '<article class="doc '+(joined?'completed':'')+'" draggable="true" data-doc="'+safe(doc.id)+'"><span class="file">'+fileIcon+'</span><div><div class="docname">'+safe(doc.name)+'</div><div class="docmeta">'+safe(r?r.title:'Nepoznata namena')+'</div><div class="doc-actions">'+(joined?'<span class="badge done">✓ Povezano</span>':'<button data-attach="'+safe(doc.id)+'" '+(doc.req===11&&!state.conditional?'disabled':'')+'>Poveži'+(state.attached[doc.req]?' / zameni':'')+'</button><span class="muted" style="font-size:11px">Spremno</span>')+'<button data-download="'+safe(doc.id)+'">Preuzmi</button></div></div></article>'}).join('');
+ byId('uploadType').innerHTML=ar.map(r=>'<option value="'+r.id+'">'+safe(r.title)+'</option>').join('');
+ byId('aiDoc').innerHTML=Object.entries(state.attached).filter(([ri,di])=>ar.some(r=>r.id===Number(ri))&&state.docs.some(d=>d.id===di)).map(([ri,di])=>'<option value="'+safe(di)+'">'+safe(state.docs.find(d=>d.id===di).name)+'</option>').join('')||'<option value="">Nema povezanih dokumenata</option>';
+ save();
+}
+function attach(di,ri){if(setAttached(state,di,ri)){render();toast('✓ Dokument je povezan sa zahtevom.')}else{toast('Ovaj dokument ne odgovara izabranom zahtevu.')}}
+byId('documents').addEventListener('dragstart',e=>{let card=e.target.closest('[data-doc]');if(card){e.dataTransfer.setData('text/plain',card.dataset.doc);e.dataTransfer.effectAllowed='copy';card.classList.add('drag')}});
+byId('documents').addEventListener('dragend',e=>{e.target.closest('[data-doc]')?.classList.remove('drag');document.querySelectorAll('.dropfocus,.wrong').forEach(x=>x.classList.remove('dropfocus','wrong'))});
+byId('requirements').addEventListener('dragover',e=>{let t=e.target.closest('[data-req]');if(t){e.preventDefault();t.classList.add('dropfocus');e.dataTransfer.dropEffect='copy'}});
+byId('requirements').addEventListener('dragleave',e=>e.target.closest('[data-req]')?.classList.remove('dropfocus'));
+byId('requirements').addEventListener('drop',e=>{let t=e.target.closest('[data-req]');if(t){e.preventDefault();t.classList.remove('dropfocus');attach(e.dataTransfer.getData('text/plain'),Number(t.dataset.req))}});
+byId('documents').addEventListener('click',e=>{let dl=e.target.closest('[data-download]');if(dl){let d=state.docs.find(x=>x.id===dl.dataset.download);if(d)downloadDocument(d);return;}let b=e.target.closest('[data-attach]');if(b){let d=state.docs.find(x=>x.id===b.dataset.attach);if(d)attach(d.id,d.req)}});
+byId('requirements').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(b){delete state.attached[b.dataset.remove];render();toast('Dokument je vraćen u listu.')}});
+byId('conditional').addEventListener('change',e=>{state.conditional=e.target.checked;if(!state.conditional)delete state.attached[11];render();toast('Ukupan broj obaveznih stavki je ažuriran.')});
+byId('uploadFile').addEventListener('change',e=>{let file=e.target.files[0],req=Number(byId('uploadType').value);if(file&&req){const id='local-'+Date.now();localFiles.set(id,file);state.docs.push({id,req,name:file.name});e.target.value='';render();toast('Dodat je naziv fajla. Sada ga poveži.')}});
+byId('reset').onclick=()=>{state=init();render();toast('Demo je vraćen na 40%.')};
+byId('fillForm').onclick=()=>byId('formDialog').showModal();byId('closeForm').onclick=()=>byId('formDialog').close();
+byId('demoForm').onsubmit=e=>{e.preventDefault();let d=state.docs.find(x=>x.id==='form-demo');if(!d)state.docs.push({id:'form-demo',req:6,name:'DEMO-izjava-popunjena.pdf'});byId('formDialog').close();render();toast('Demo obrazac je sačuvan u listi. Prevuci ga na stavku 06.')};
+function clockParts(deadline,now){let time=Math.max(0,Math.floor((deadline-now)/1000));return [Math.floor(time/86400),Math.floor(time%86400/3600),Math.floor(time%3600/60),time%60]}
+function clock(){let expired=byId('mode').value==='expired',deadline=new Date(expired?'2026-12-15T23:59:59+01:00':'2027-01-31T23:59:59+01:00'),now=new Date();let parts=clockParts(deadline,now);['d','h','m','s'].forEach((x,i)=>byId(x).textContent=String(parts[i]).padStart(2,'0'));let dt=new Intl.DateTimeFormat('sr-Latn-RS',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Belgrade'}).format(deadline);byId('clockLabel').textContent=deadline<=now?'Demo rok je istekao':'Do isteka demo roka';byId('deadlineText').textContent='Ilustrativni rok: '+dt+' · Srbija';byId('shortDeadline').textContent=dt;byId('detailsDeadline').textContent=dt}
+[['notifyEmail','email'],['notifyViber','viber'],['notifyWhatsApp','whatsapp'],['notifySMS','sms']].forEach(([id,key])=>byId(id).onchange=e=>{state.notifications=state.notifications||{};state.notifications[key]=e.target.checked;save();toast('Demo izbor obaveštenja sačuvan lokalno.');});byId('mode').onchange=clock;setInterval(clock,1000);
+byId('aiToggle').onclick=()=>{let open=byId('aiPanel').classList.toggle('open');byId('aiToggle').setAttribute('aria-expanded',String(open));byId('aiResult').classList.remove('open');if(open)byId('aiDoc').focus();};
+byId('aiClose').onclick=()=>{byId('aiPanel').classList.remove('open');byId('aiToggle').setAttribute('aria-expanded','false');byId('aiToggle').focus();};
+byId('aiCheck').onclick=()=>{if(byId('aiDoc').value)byId('aiResult').classList.add('open');else toast('Prvo poveži dokument za demo proveru.')};byId('aiDoc').onchange=()=>byId('aiResult').classList.remove('open');
+byId('advisorOpen').onclick=()=>byId('advisorDialog').showModal();
+byId('advisorClose').onclick=()=>byId('advisorDialog').close();
+byId('advisorForm').onsubmit=e=>{e.preventDefault();byId('advisorDialog').close();byId('advisorForm').reset();toast('Demo zahtev je pripremljen. Nije poslat konsultantu.');};
+byId('upgradeDemo').onclick=()=>toast('DEMO nadogradnje sa Standard na Premium. Nema placanja ni promene naloga.');
+render();clock();
+</script></body></html>
